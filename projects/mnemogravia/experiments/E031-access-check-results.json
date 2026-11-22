@@ -1,0 +1,1211 @@
+{
+  "experiment": "E031 — 開いていた閲覧室",
+  "authored_on": "2026-11-22",
+  "python": "3.12.14",
+  "source_sha256": "8797497ecdc65e16b0be2e09f7a8a4b210407f6bb1837856e62b53362d21bacf",
+  "kind": "authored fictional finite model, not empirical data",
+  "assumptions": [
+    "I1 reached West Island on Day 3; this calculation covers Day 4 only.",
+    "All times are integer minutes after Day 4 midnight; availability is half-open.",
+    "Reading-start ranges are inclusive; ending at closure and returning at the free-window end are allowed.",
+    "Transport is available at every minute with fixed outbound and return durations; no ferry timetable is modeled.",
+    "The complete trip must fit one continuous free window; the complete reading interval must fit room, material and credential availability.",
+    "A notice supplies the modeled location and hours; departure at its receipt is allowed without preparation delay.",
+    "A None notice means no receipt through the declared route within the modeled day, not an unknown notice history.",
+    "Structural opportunity ignores notice; notified opportunity uses only this declared notice route.",
+    "No notified opportunity does not rule out accidental visits, oral messages, prior knowledge or unmodeled routes.",
+    "Credential changes are stipulated valid in their comparison worlds; the code verifies no actual authority or consent.",
+    "No seat capacity, competing visits, transport cost, route hazards, accessibility needs or reading ability is modeled.",
+    "A witness is a possible itinerary, not a prediction or observed visit.",
+    "The required thirty minutes reserve an access interval; they do not guarantee actual reading or comprehension."
+  ],
+  "opportunity_scope": {
+    "independent_person_counterfactuals": true,
+    "no_capacity_model": true,
+    "joint_schedule_proved": false
+  },
+  "inputs": {
+    "material": "I1",
+    "material_available_half_open": [
+      [
+        "08:00",
+        "21:00"
+      ]
+    ],
+    "required_continuous_reading_minutes": 30,
+    "base_readers": [
+      {
+        "id": "K",
+        "label": "岸辺",
+        "free_half_open": [
+          [
+            "08:00",
+            "12:00"
+          ]
+        ],
+        "outbound_minutes": 15,
+        "return_minutes": 15,
+        "credential_half_open": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "notice": "08:00"
+      },
+      {
+        "id": "F",
+        "label": "港",
+        "free_half_open": [
+          [
+            "17:30",
+            "21:00"
+          ]
+        ],
+        "outbound_minutes": 15,
+        "return_minutes": 15,
+        "credential_half_open": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "notice": "08:00"
+      },
+      {
+        "id": "T",
+        "label": "坂",
+        "free_half_open": [
+          [
+            "09:00",
+            "10:00"
+          ]
+        ],
+        "outbound_minutes": 45,
+        "return_minutes": 45,
+        "credential_half_open": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "notice": "08:00"
+      },
+      {
+        "id": "Q",
+        "label": "渡",
+        "free_half_open": [
+          [
+            "09:00",
+            "10:00"
+          ]
+        ],
+        "outbound_minutes": 15,
+        "return_minutes": 15,
+        "credential_half_open": [
+          [
+            "10:00",
+            "21:00"
+          ]
+        ],
+        "notice": "08:00"
+      },
+      {
+        "id": "N",
+        "label": "汐",
+        "free_half_open": [
+          [
+            "08:00",
+            "12:30"
+          ]
+        ],
+        "outbound_minutes": 15,
+        "return_minutes": 15,
+        "credential_half_open": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "notice": "11:45"
+      }
+    ]
+  },
+  "unobserved_for_all_readers": {
+    "attendance": "unobserved",
+    "actual_reading": "unobserved",
+    "understanding": "unobserved",
+    "desire": "unobserved"
+  },
+  "variants": [
+    {
+      "id": "baseline",
+      "label": "昼の開室",
+      "room_hours_half_open": [
+        [
+          "09:00",
+          "12:00"
+        ]
+      ],
+      "reader_overrides_minutes": {},
+      "structural_reader_ids": [
+        "K",
+        "N"
+      ],
+      "notified_reader_ids": [
+        "K"
+      ],
+      "readers": {
+        "K": {
+          "label": "岸辺",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          }
+        },
+        "F": {
+          "label": "港",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "T": {
+          "label": "坂",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "Q": {
+          "label": "渡",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "N": {
+          "label": "汐",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:30"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        }
+      }
+    },
+    {
+      "id": "add_evening",
+      "label": "夕方の開室を追加",
+      "room_hours_half_open": [
+        [
+          "09:00",
+          "12:00"
+        ],
+        [
+          "18:00",
+          "20:00"
+        ]
+      ],
+      "reader_overrides_minutes": {},
+      "structural_reader_ids": [
+        "K",
+        "F",
+        "N"
+      ],
+      "notified_reader_ids": [
+        "K",
+        "F"
+      ],
+      "readers": {
+        "K": {
+          "label": "岸辺",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          }
+        },
+        "F": {
+          "label": "港",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "18:00",
+                "19:30"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "17:45",
+              "arrival": "18:00",
+              "reading_start": "18:00",
+              "reading_end": "18:30",
+              "home": "18:45"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "18:00",
+                "19:30"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "17:45",
+              "arrival": "18:00",
+              "reading_start": "18:00",
+              "reading_end": "18:30",
+              "home": "18:45"
+            }
+          }
+        },
+        "T": {
+          "label": "坂",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "Q": {
+          "label": "渡",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "N": {
+          "label": "汐",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:30"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        }
+      }
+    },
+    {
+      "id": "faster_route",
+      "label": "坂の往復所要時間だけを変更",
+      "room_hours_half_open": [
+        [
+          "09:00",
+          "12:00"
+        ]
+      ],
+      "reader_overrides_minutes": {
+        "T": {
+          "outbound": 15,
+          "inbound": 15
+        }
+      },
+      "structural_reader_ids": [
+        "K",
+        "T",
+        "N"
+      ],
+      "notified_reader_ids": [
+        "K",
+        "T"
+      ],
+      "readers": {
+        "K": {
+          "label": "岸辺",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          }
+        },
+        "F": {
+          "label": "港",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "T": {
+          "label": "坂",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:15",
+                "09:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "09:00",
+              "arrival": "09:15",
+              "reading_start": "09:15",
+              "reading_end": "09:45",
+              "home": "10:00"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:15",
+                "09:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "09:00",
+              "arrival": "09:15",
+              "reading_start": "09:15",
+              "reading_end": "09:45",
+              "home": "10:00"
+            }
+          }
+        },
+        "Q": {
+          "label": "渡",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "N": {
+          "label": "汐",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:30"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        }
+      }
+    },
+    {
+      "id": "earlier_credential",
+      "label": "渡の資格開始だけを変更",
+      "room_hours_half_open": [
+        [
+          "09:00",
+          "12:00"
+        ]
+      ],
+      "reader_overrides_minutes": {
+        "Q": {
+          "credential": [
+            [
+              540,
+              1260
+            ]
+          ]
+        }
+      },
+      "structural_reader_ids": [
+        "K",
+        "Q",
+        "N"
+      ],
+      "notified_reader_ids": [
+        "K",
+        "Q"
+      ],
+      "readers": {
+        "K": {
+          "label": "岸辺",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          }
+        },
+        "F": {
+          "label": "港",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "T": {
+          "label": "坂",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "Q": {
+          "label": "渡",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:15",
+                "09:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "09:00",
+              "arrival": "09:15",
+              "reading_start": "09:15",
+              "reading_end": "09:45",
+              "home": "10:00"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:15",
+                "09:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "09:00",
+              "arrival": "09:15",
+              "reading_start": "09:15",
+              "reading_end": "09:45",
+              "home": "10:00"
+            }
+          }
+        },
+        "N": {
+          "label": "汐",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:30"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        }
+      }
+    },
+    {
+      "id": "earlier_notice",
+      "label": "汐への通知だけを早める",
+      "room_hours_half_open": [
+        [
+          "09:00",
+          "12:00"
+        ]
+      ],
+      "reader_overrides_minutes": {
+        "N": {
+          "notice": 540
+        }
+      },
+      "structural_reader_ids": [
+        "K",
+        "N"
+      ],
+      "notified_reader_ids": [
+        "K",
+        "N"
+      ],
+      "readers": {
+        "K": {
+          "label": "岸辺",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          }
+        },
+        "F": {
+          "label": "港",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "T": {
+          "label": "坂",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "Q": {
+          "label": "渡",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "N": {
+          "label": "汐",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:30"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:15",
+                "11:30"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "09:00",
+              "arrival": "09:15",
+              "reading_start": "09:15",
+              "reading_end": "09:45",
+              "home": "10:00"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "combined",
+      "label": "四つの追加・変更を併用",
+      "room_hours_half_open": [
+        [
+          "09:00",
+          "12:00"
+        ],
+        [
+          "18:00",
+          "20:00"
+        ]
+      ],
+      "reader_overrides_minutes": {
+        "T": {
+          "outbound": 15,
+          "inbound": 15
+        },
+        "Q": {
+          "credential": [
+            [
+              540,
+              1260
+            ]
+          ]
+        },
+        "N": {
+          "notice": 540
+        }
+      },
+      "structural_reader_ids": [
+        "K",
+        "F",
+        "T",
+        "Q",
+        "N"
+      ],
+      "notified_reader_ids": [
+        "K",
+        "F",
+        "T",
+        "Q",
+        "N"
+      ],
+      "readers": {
+        "K": {
+          "label": "岸辺",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          }
+        },
+        "F": {
+          "label": "港",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "18:00",
+                "19:30"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "17:45",
+              "arrival": "18:00",
+              "reading_start": "18:00",
+              "reading_end": "18:30",
+              "home": "18:45"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "18:00",
+                "19:30"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "17:45",
+              "arrival": "18:00",
+              "reading_start": "18:00",
+              "reading_end": "18:30",
+              "home": "18:45"
+            }
+          }
+        },
+        "T": {
+          "label": "坂",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:15",
+                "09:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "09:00",
+              "arrival": "09:15",
+              "reading_start": "09:15",
+              "reading_end": "09:45",
+              "home": "10:00"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:15",
+                "09:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "09:00",
+              "arrival": "09:15",
+              "reading_start": "09:15",
+              "reading_end": "09:45",
+              "home": "10:00"
+            }
+          }
+        },
+        "Q": {
+          "label": "渡",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:15",
+                "09:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "09:00",
+              "arrival": "09:15",
+              "reading_start": "09:15",
+              "reading_end": "09:45",
+              "home": "10:00"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:15",
+                "09:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "09:00",
+              "arrival": "09:15",
+              "reading_start": "09:15",
+              "reading_end": "09:45",
+              "home": "10:00"
+            }
+          }
+        },
+        "N": {
+          "label": "汐",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:00",
+                "11:30"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "08:45",
+              "arrival": "09:00",
+              "reading_start": "09:00",
+              "reading_end": "09:30",
+              "home": "09:45"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "09:15",
+                "11:30"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "09:00",
+              "arrival": "09:15",
+              "reading_start": "09:15",
+              "reading_end": "09:45",
+              "home": "10:00"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "evening_replacement",
+      "label": "昼三時間を夕方三時間へ移す",
+      "room_hours_half_open": [
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "reader_overrides_minutes": {},
+      "structural_reader_ids": [
+        "F"
+      ],
+      "notified_reader_ids": [
+        "F"
+      ],
+      "readers": {
+        "K": {
+          "label": "岸辺",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "F": {
+          "label": "港",
+          "structural": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "18:00",
+                "20:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "17:45",
+              "arrival": "18:00",
+              "reading_start": "18:00",
+              "reading_end": "18:30",
+              "home": "18:45"
+            }
+          },
+          "notified": {
+            "possible": true,
+            "reading_start_ranges_inclusive": [
+              [
+                "18:00",
+                "20:15"
+              ]
+            ],
+            "earliest_feasible_itinerary": {
+              "departure": "17:45",
+              "arrival": "18:00",
+              "reading_start": "18:00",
+              "reading_end": "18:30",
+              "home": "18:45"
+            }
+          }
+        },
+        "T": {
+          "label": "坂",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "Q": {
+          "label": "渡",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        },
+        "N": {
+          "label": "汐",
+          "structural": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          },
+          "notified": {
+            "possible": false,
+            "reading_start_ranges_inclusive": [],
+            "earliest_feasible_itinerary": null
+          }
+        }
+      }
+    }
+  ],
+  "checks": {
+    "status": "passed",
+    "scenario_count": 7,
+    "reader_variant_pairs": 35,
+    "expected_coverage_comparisons": 14,
+    "oracle_configurations": 2592,
+    "oracle_stage_comparisons": 5184,
+    "named_checks_count": 16,
+    "named_checks": [
+      "notice_at_11_15_admits_exact_last_start",
+      "last_start_finishes_at_closure_and_returns_at_12_15",
+      "notice_one_minute_later_misses_the_visit",
+      "absent_notice_preserves_structural_opportunity",
+      "all_instantaneous_gates_true_still_no_full_trip",
+      "nonempty_conditions_at_different_times_do_not_make_a_visit",
+      "closed_room_blocks_both_stages",
+      "missing_material_blocks_both_stages",
+      "no_credential_blocks_both_stages",
+      "no_free_time_blocks_both_stages",
+      "adjacent_room_intervals_allow_continuous_reading",
+      "separated_short_openings_do_not_add_to_one_reading",
+      "adjacent_free_windows_are_one_continuous_window",
+      "a_one_way_visit_is_not_a_feasible_round_trip",
+      "room_time_total_and_count_can_match_but_people_differ",
+      "notified_opportunities_are_a_subset_for_all_35_reader_variants"
+    ],
+    "additive_start_set_inclusion_checks": 90,
+    "rejected_invalid_inputs_count": 14,
+    "rejected_invalid_inputs": [
+      "negative_outbound",
+      "negative_return",
+      "boolean_travel",
+      "zero_length_credential",
+      "reversed_free_window",
+      "boolean_interval_endpoint",
+      "beyond_day_interval",
+      "negative_notice",
+      "beyond_day_notice",
+      "boolean_notice",
+      "zero_reading_duration",
+      "boolean_reading_duration",
+      "reversed_room_interval",
+      "zero_length_material_interval"
+    ]
+  }
+}
