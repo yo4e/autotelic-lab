@@ -1,0 +1,1045 @@
+{
+  "experiment": "E032 — 二冊の台帳",
+  "authored_on": "2026-11-28",
+  "python": "3.12.14",
+  "source_sha256": "6513c75933684d85284c82ef8ee43ac2a3a37b5ab904a0b8f121168a853fcd64",
+  "kind": "finite authored possible worlds, not empirical observations",
+  "universe": {
+    "day": 4,
+    "time_unit": "integer minutes after midnight",
+    "actors": {
+      "K": "岸辺",
+      "N": "汐"
+    },
+    "tickets": [
+      "alpha",
+      "beta"
+    ],
+    "available_items": [
+      "I1",
+      "I2"
+    ],
+    "entry_time": {
+      "minute": 555,
+      "clock": "09:15"
+    },
+    "request_time_if_requesting": {
+      "minute": 560,
+      "clock": "09:20"
+    },
+    "local_histories_per_ticket": 9,
+    "bijections": 2,
+    "world_count": 162,
+    "local_histories": [
+      {
+        "requested_item": null,
+        "handed": false,
+        "read": false,
+        "understood": false
+      },
+      {
+        "requested_item": "I1",
+        "handed": false,
+        "read": false,
+        "understood": false
+      },
+      {
+        "requested_item": "I1",
+        "handed": true,
+        "read": false,
+        "understood": false
+      },
+      {
+        "requested_item": "I1",
+        "handed": true,
+        "read": true,
+        "understood": false
+      },
+      {
+        "requested_item": "I1",
+        "handed": true,
+        "read": true,
+        "understood": true
+      },
+      {
+        "requested_item": "I2",
+        "handed": false,
+        "read": false,
+        "understood": false
+      },
+      {
+        "requested_item": "I2",
+        "handed": true,
+        "read": false,
+        "understood": false
+      },
+      {
+        "requested_item": "I2",
+        "handed": true,
+        "read": true,
+        "understood": false
+      },
+      {
+        "requested_item": "I2",
+        "handed": true,
+        "read": true,
+        "understood": true
+      }
+    ]
+  },
+  "assumptions": [
+    "The two named actors are admitted in every world; outside actors and unmodeled paths are excluded from this finite universe.",
+    "The E031 additive-world opportunity is stipulated background, not re-proved here; separate available copies remove a modeled capacity conflict.",
+    "Handover, reading and understanding are authored hidden histories, never fields in these observer ledgers.",
+    "The stage chain and one request per ticket/day are declared constraints, not conclusions from missing logs.",
+    "All retained records are authentic and complete by construction; duplicate, contradictory or orphaned join keys are rejected.",
+    "The exact join key is day plus ticket; a time match alone does not identify a person.",
+    "The join derives who requested which item, not who received, read, understood, preferred or refused it.",
+    "World counts express compatibility in a finite construction; worlds are not assigned probabilities.",
+    "Observer views exclude clerk memory, CCTV, prior knowledge, auxiliary copies and all outside metadata unless J is explicitly retained.",
+    "V retains neither E nor L; the constant admitted count may still be known. No claim of real-world anonymity is made.",
+    "Deletion comparisons concern a fresh observer who can inspect only the specified currently retained stores.",
+    "Display redaction leaves an original that its modeled authorized observer can still read.",
+    "Name erasure removes the binding from retained E; it changes the observer view, not historical facts.",
+    "J is an explicitly materialized pre-erasure copy of named request pairs; it is absent unless the case says it is retained.",
+    "These results do not establish real-world anonymization or erasure effectiveness."
+  ],
+  "retention_regimes": {
+    "V": "ephemeral credential check; neither E nor L is retained",
+    "E": "retain the named entry ledger",
+    "E_plus_L": "retain named entry and ticket-keyed request ledgers"
+  },
+  "observer_views": {
+    "V": "admitted count only",
+    "E_only": "entry ledger only",
+    "L_only": "limited access to L within the E+L retention regime",
+    "E_plus_L": "both ledgers"
+  },
+  "partition_class_counts": {
+    "V": 1,
+    "E_only": 2,
+    "L_only": 9,
+    "E_plus_L": 18
+  },
+  "partition_class_size_histograms": {
+    "V": {
+      "162": 1
+    },
+    "E_only": {
+      "81": 2
+    },
+    "L_only": {
+      "2": 1,
+      "8": 4,
+      "32": 4
+    },
+    "E_plus_L": {
+      "1": 2,
+      "4": 8,
+      "16": 8
+    }
+  },
+  "canonical_authored_world": {
+    "world_id": "W024",
+    "authored_name_by_ticket": {
+      "alpha": "K",
+      "beta": "N"
+    },
+    "authored_hidden_histories": [
+      {
+        "ticket": "alpha",
+        "requested_item": "I1",
+        "handed": true,
+        "read": false,
+        "understood": false
+      },
+      {
+        "ticket": "beta",
+        "requested_item": "I2",
+        "handed": true,
+        "read": false,
+        "understood": false
+      }
+    ],
+    "authored_truth": {
+      "K_requested_I1": true,
+      "K_was_handed_I1": true,
+      "K_read_I1": false,
+      "K_understood_I1": false
+    }
+  },
+  "canonical_observer_results": {
+    "V": {
+      "current_records_visible_to_this_observer": {
+        "admitted_count": 2
+      },
+      "compatible_world_count": 162,
+      "entailed_claims": {
+        "K_requested_I1": "unknown",
+        "K_was_handed_I1": "unknown",
+        "K_read_I1": "unknown",
+        "K_understood_I1": "unknown"
+      }
+    },
+    "E_only": {
+      "current_records_visible_to_this_observer": {
+        "admitted_count": 2,
+        "E": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "name": "K",
+            "entry_time": 555
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "name": "N",
+            "entry_time": 555
+          }
+        ]
+      },
+      "compatible_world_count": 81,
+      "entailed_claims": {
+        "K_requested_I1": "unknown",
+        "K_was_handed_I1": "unknown",
+        "K_read_I1": "unknown",
+        "K_understood_I1": "unknown"
+      }
+    },
+    "L_only": {
+      "current_records_visible_to_this_observer": {
+        "admitted_count": 2,
+        "L": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "item": "I1",
+            "request_time": 560,
+            "event": "requested"
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "item": "I2",
+            "request_time": 560,
+            "event": "requested"
+          }
+        ]
+      },
+      "compatible_world_count": 32,
+      "entailed_claims": {
+        "K_requested_I1": "unknown",
+        "K_was_handed_I1": "unknown",
+        "K_read_I1": "unknown",
+        "K_understood_I1": "unknown"
+      }
+    },
+    "E_plus_L": {
+      "current_records_visible_to_this_observer": {
+        "admitted_count": 2,
+        "E": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "name": "K",
+            "entry_time": 555
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "name": "N",
+            "entry_time": 555
+          }
+        ],
+        "L": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "item": "I1",
+            "request_time": 560,
+            "event": "requested"
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "item": "I2",
+            "request_time": 560,
+            "event": "requested"
+          }
+        ]
+      },
+      "compatible_world_count": 16,
+      "entailed_claims": {
+        "K_requested_I1": "true",
+        "K_was_handed_I1": "unknown",
+        "K_read_I1": "unknown",
+        "K_understood_I1": "unknown"
+      }
+    }
+  },
+  "canonical_joined_requested_pairs": [
+    {
+      "day": 4,
+      "name": "K",
+      "requested_item": "I1",
+      "event": "requested"
+    },
+    {
+      "day": 4,
+      "name": "N",
+      "requested_item": "I2",
+      "event": "requested"
+    }
+  ],
+  "same_item_L_only_edge_case": {
+    "authored_example_world": {
+      "world_id": "W020",
+      "authored_name_by_ticket": {
+        "alpha": "K",
+        "beta": "N"
+      },
+      "authored_hidden_histories": [
+        {
+          "ticket": "alpha",
+          "requested_item": "I1",
+          "handed": true,
+          "read": false,
+          "understood": false
+        },
+        {
+          "ticket": "beta",
+          "requested_item": "I1",
+          "handed": true,
+          "read": false,
+          "understood": false
+        }
+      ],
+      "authored_truth": {
+        "K_requested_I1": true,
+        "K_was_handed_I1": true,
+        "K_read_I1": false,
+        "K_understood_I1": false
+      }
+    },
+    "L_only": {
+      "current_records_visible_to_this_observer": {
+        "admitted_count": 2,
+        "L": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "item": "I1",
+            "request_time": 560,
+            "event": "requested"
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "item": "I1",
+            "request_time": 560,
+            "event": "requested"
+          }
+        ]
+      },
+      "compatible_world_count": 32,
+      "entailed_claims": {
+        "K_requested_I1": "true",
+        "K_was_handed_I1": "unknown",
+        "K_read_I1": "unknown",
+        "K_understood_I1": "unknown"
+      }
+    },
+    "N_requested_I1": "true",
+    "K_uses_alpha": "unknown",
+    "scope": "The fixed known two-person roster and complete two-ticket request record imply both names requested I1, without identifying who held alpha."
+  },
+  "exchange_counterexamples": [
+    {
+      "name": "same_entry_ledger_different_requests",
+      "identical_visible_records": {
+        "admitted_count": 2,
+        "E": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "name": "K",
+            "entry_time": 555
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "name": "N",
+            "entry_time": 555
+          }
+        ]
+      },
+      "first_world": {
+        "world_id": "W024",
+        "authored_name_by_ticket": {
+          "alpha": "K",
+          "beta": "N"
+        },
+        "authored_hidden_histories": [
+          {
+            "ticket": "alpha",
+            "requested_item": "I1",
+            "handed": true,
+            "read": false,
+            "understood": false
+          },
+          {
+            "ticket": "beta",
+            "requested_item": "I2",
+            "handed": true,
+            "read": false,
+            "understood": false
+          }
+        ],
+        "authored_truth": {
+          "K_requested_I1": true,
+          "K_was_handed_I1": true,
+          "K_read_I1": false,
+          "K_understood_I1": false
+        }
+      },
+      "second_world": {
+        "world_id": "W056",
+        "authored_name_by_ticket": {
+          "alpha": "K",
+          "beta": "N"
+        },
+        "authored_hidden_histories": [
+          {
+            "ticket": "alpha",
+            "requested_item": "I2",
+            "handed": true,
+            "read": false,
+            "understood": false
+          },
+          {
+            "ticket": "beta",
+            "requested_item": "I1",
+            "handed": true,
+            "read": false,
+            "understood": false
+          }
+        ],
+        "authored_truth": {
+          "K_requested_I1": false,
+          "K_was_handed_I1": false,
+          "K_read_I1": false,
+          "K_understood_I1": false
+        }
+      },
+      "claim_that_differs": "K_requested_I1"
+    },
+    {
+      "name": "same_request_ledger_swapped_names",
+      "identical_visible_records": {
+        "admitted_count": 2,
+        "L": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "item": "I1",
+            "request_time": 560,
+            "event": "requested"
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "item": "I2",
+            "request_time": 560,
+            "event": "requested"
+          }
+        ]
+      },
+      "first_world": {
+        "world_id": "W024",
+        "authored_name_by_ticket": {
+          "alpha": "K",
+          "beta": "N"
+        },
+        "authored_hidden_histories": [
+          {
+            "ticket": "alpha",
+            "requested_item": "I1",
+            "handed": true,
+            "read": false,
+            "understood": false
+          },
+          {
+            "ticket": "beta",
+            "requested_item": "I2",
+            "handed": true,
+            "read": false,
+            "understood": false
+          }
+        ],
+        "authored_truth": {
+          "K_requested_I1": true,
+          "K_was_handed_I1": true,
+          "K_read_I1": false,
+          "K_understood_I1": false
+        }
+      },
+      "second_world": {
+        "world_id": "W105",
+        "authored_name_by_ticket": {
+          "alpha": "N",
+          "beta": "K"
+        },
+        "authored_hidden_histories": [
+          {
+            "ticket": "alpha",
+            "requested_item": "I1",
+            "handed": true,
+            "read": false,
+            "understood": false
+          },
+          {
+            "ticket": "beta",
+            "requested_item": "I2",
+            "handed": true,
+            "read": false,
+            "understood": false
+          }
+        ],
+        "authored_truth": {
+          "K_requested_I1": false,
+          "K_was_handed_I1": false,
+          "K_read_I1": false,
+          "K_understood_I1": false
+        }
+      },
+      "claim_that_differs": "K_requested_I1"
+    },
+    {
+      "name": "same_joined_ledgers_different_handover",
+      "identical_visible_records": {
+        "admitted_count": 2,
+        "E": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "name": "K",
+            "entry_time": 555
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "name": "N",
+            "entry_time": 555
+          }
+        ],
+        "L": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "item": "I1",
+            "request_time": 560,
+            "event": "requested"
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "item": "I2",
+            "request_time": 560,
+            "event": "requested"
+          }
+        ]
+      },
+      "first_world": {
+        "world_id": "W024",
+        "authored_name_by_ticket": {
+          "alpha": "K",
+          "beta": "N"
+        },
+        "authored_hidden_histories": [
+          {
+            "ticket": "alpha",
+            "requested_item": "I1",
+            "handed": true,
+            "read": false,
+            "understood": false
+          },
+          {
+            "ticket": "beta",
+            "requested_item": "I2",
+            "handed": true,
+            "read": false,
+            "understood": false
+          }
+        ],
+        "authored_truth": {
+          "K_requested_I1": true,
+          "K_was_handed_I1": true,
+          "K_read_I1": false,
+          "K_understood_I1": false
+        }
+      },
+      "second_world": {
+        "world_id": "W015",
+        "authored_name_by_ticket": {
+          "alpha": "K",
+          "beta": "N"
+        },
+        "authored_hidden_histories": [
+          {
+            "ticket": "alpha",
+            "requested_item": "I1",
+            "handed": false,
+            "read": false,
+            "understood": false
+          },
+          {
+            "ticket": "beta",
+            "requested_item": "I2",
+            "handed": true,
+            "read": false,
+            "understood": false
+          }
+        ],
+        "authored_truth": {
+          "K_requested_I1": true,
+          "K_was_handed_I1": false,
+          "K_read_I1": false,
+          "K_understood_I1": false
+        }
+      },
+      "claim_that_differs": "K_was_handed_I1"
+    },
+    {
+      "name": "same_joined_ledgers_different_reading",
+      "identical_visible_records": {
+        "admitted_count": 2,
+        "E": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "name": "K",
+            "entry_time": 555
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "name": "N",
+            "entry_time": 555
+          }
+        ],
+        "L": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "item": "I1",
+            "request_time": 560,
+            "event": "requested"
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "item": "I2",
+            "request_time": 560,
+            "event": "requested"
+          }
+        ]
+      },
+      "first_world": {
+        "world_id": "W024",
+        "authored_name_by_ticket": {
+          "alpha": "K",
+          "beta": "N"
+        },
+        "authored_hidden_histories": [
+          {
+            "ticket": "alpha",
+            "requested_item": "I1",
+            "handed": true,
+            "read": false,
+            "understood": false
+          },
+          {
+            "ticket": "beta",
+            "requested_item": "I2",
+            "handed": true,
+            "read": false,
+            "understood": false
+          }
+        ],
+        "authored_truth": {
+          "K_requested_I1": true,
+          "K_was_handed_I1": true,
+          "K_read_I1": false,
+          "K_understood_I1": false
+        }
+      },
+      "second_world": {
+        "world_id": "W033",
+        "authored_name_by_ticket": {
+          "alpha": "K",
+          "beta": "N"
+        },
+        "authored_hidden_histories": [
+          {
+            "ticket": "alpha",
+            "requested_item": "I1",
+            "handed": true,
+            "read": true,
+            "understood": false
+          },
+          {
+            "ticket": "beta",
+            "requested_item": "I2",
+            "handed": true,
+            "read": false,
+            "understood": false
+          }
+        ],
+        "authored_truth": {
+          "K_requested_I1": true,
+          "K_was_handed_I1": true,
+          "K_read_I1": true,
+          "K_understood_I1": false
+        }
+      },
+      "claim_that_differs": "K_read_I1"
+    },
+    {
+      "name": "same_joined_ledgers_same_reading_different_understanding",
+      "identical_visible_records": {
+        "admitted_count": 2,
+        "E": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "name": "K",
+            "entry_time": 555
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "name": "N",
+            "entry_time": 555
+          }
+        ],
+        "L": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "item": "I1",
+            "request_time": 560,
+            "event": "requested"
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "item": "I2",
+            "request_time": 560,
+            "event": "requested"
+          }
+        ]
+      },
+      "first_world": {
+        "world_id": "W033",
+        "authored_name_by_ticket": {
+          "alpha": "K",
+          "beta": "N"
+        },
+        "authored_hidden_histories": [
+          {
+            "ticket": "alpha",
+            "requested_item": "I1",
+            "handed": true,
+            "read": true,
+            "understood": false
+          },
+          {
+            "ticket": "beta",
+            "requested_item": "I2",
+            "handed": true,
+            "read": false,
+            "understood": false
+          }
+        ],
+        "authored_truth": {
+          "K_requested_I1": true,
+          "K_was_handed_I1": true,
+          "K_read_I1": true,
+          "K_understood_I1": false
+        }
+      },
+      "second_world": {
+        "world_id": "W042",
+        "authored_name_by_ticket": {
+          "alpha": "K",
+          "beta": "N"
+        },
+        "authored_hidden_histories": [
+          {
+            "ticket": "alpha",
+            "requested_item": "I1",
+            "handed": true,
+            "read": true,
+            "understood": true
+          },
+          {
+            "ticket": "beta",
+            "requested_item": "I2",
+            "handed": true,
+            "read": false,
+            "understood": false
+          }
+        ],
+        "authored_truth": {
+          "K_requested_I1": true,
+          "K_was_handed_I1": true,
+          "K_read_I1": true,
+          "K_understood_I1": true
+        }
+      },
+      "claim_that_differs": "K_understood_I1"
+    }
+  ],
+  "deletion_comparison": {
+    "original_E_plus_L": {
+      "current_records_visible_to_this_observer": {
+        "admitted_count": 2,
+        "E": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "name": "K",
+            "entry_time": 555
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "name": "N",
+            "entry_time": 555
+          }
+        ],
+        "L": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "item": "I1",
+            "request_time": 560,
+            "event": "requested"
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "item": "I2",
+            "request_time": 560,
+            "event": "requested"
+          }
+        ]
+      },
+      "compatible_world_count": 16,
+      "entailed_claims": {
+        "K_requested_I1": "true",
+        "K_was_handed_I1": "unknown",
+        "K_read_I1": "unknown",
+        "K_understood_I1": "unknown"
+      }
+    },
+    "redacted_display_original_retained": {
+      "current_records_visible_to_this_observer": {
+        "admitted_count": 2,
+        "E_original_still_readable": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "name": "K",
+            "entry_time": 555
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "name": "N",
+            "entry_time": 555
+          }
+        ],
+        "L": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "item": "I1",
+            "request_time": 560,
+            "event": "requested"
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "item": "I2",
+            "request_time": 560,
+            "event": "requested"
+          }
+        ],
+        "display_copy_without_names": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "entry_time": 555
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "entry_time": 555
+          }
+        ]
+      },
+      "compatible_world_count": 16,
+      "entailed_claims": {
+        "K_requested_I1": "true",
+        "K_was_handed_I1": "unknown",
+        "K_read_I1": "unknown",
+        "K_understood_I1": "unknown"
+      }
+    },
+    "erased_without_J": {
+      "current_records_visible_to_this_observer": {
+        "admitted_count": 2,
+        "E_after_name_erasure": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "entry_time": 555
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "entry_time": 555
+          }
+        ],
+        "L": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "item": "I1",
+            "request_time": 560,
+            "event": "requested"
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "item": "I2",
+            "request_time": 560,
+            "event": "requested"
+          }
+        ]
+      },
+      "compatible_world_count": 32,
+      "entailed_claims": {
+        "K_requested_I1": "unknown",
+        "K_was_handed_I1": "unknown",
+        "K_read_I1": "unknown",
+        "K_understood_I1": "unknown"
+      }
+    },
+    "erased_with_J": {
+      "current_records_visible_to_this_observer": {
+        "admitted_count": 2,
+        "E_after_name_erasure": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "entry_time": 555
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "entry_time": 555
+          }
+        ],
+        "L": [
+          {
+            "day": 4,
+            "ticket": "alpha",
+            "item": "I1",
+            "request_time": 560,
+            "event": "requested"
+          },
+          {
+            "day": 4,
+            "ticket": "beta",
+            "item": "I2",
+            "request_time": 560,
+            "event": "requested"
+          }
+        ],
+        "J_materialized_before_erasure": [
+          {
+            "name": "K",
+            "requested_item": "I1"
+          },
+          {
+            "name": "N",
+            "requested_item": "I2"
+          }
+        ]
+      },
+      "compatible_world_count": 16,
+      "entailed_claims": {
+        "K_requested_I1": "true",
+        "K_was_handed_I1": "unknown",
+        "K_read_I1": "unknown",
+        "K_understood_I1": "unknown"
+      }
+    }
+  },
+  "checks": {
+    "status": "passed",
+    "named_check_count": 21,
+    "named_checks": [
+      "nine_valid_local_histories_and_162_distinct_worlds",
+      "observer_partition_class_counts",
+      "canonical_compatible_world_counts",
+      "only_joint_view_entails_the_canonical_named_request",
+      "L_only_can_entail_named_requests_when_both_known_actors_request_I1",
+      "same_entry_ledger_different_requests",
+      "same_request_ledger_swapped_names",
+      "same_joined_ledgers_different_handover",
+      "same_joined_ledgers_different_reading",
+      "same_joined_ledgers_same_reading_different_understanding",
+      "reading_and_understanding_exchanges_keep_handover_fixed",
+      "understanding_exchange_also_keeps_reading_fixed",
+      "join_outputs_only_named_requests",
+      "join_and_view_signatures_ignore_row_order",
+      "uniform_bijective_ticket_renaming_preserves_all_162_joins",
+      "uniform_ticket_renaming_preserves_joint_partition",
+      "display_redaction_keeps_original_readable_and_separate",
+      "fresh_observer_after_erasure_loses_binding_unless_J_was_retained",
+      "authorized_original_reader_still_derives_request_after_display_redaction",
+      "name_erasure_does_not_mutate_authored_history",
+      "false_is_distinct_from_unknown_under_one_request_contract"
+    ],
+    "invalid_input_count": 23,
+    "rejected_invalid_inputs": [
+      "understood_without_reading",
+      "read_without_handover",
+      "item_absent_with_stages",
+      "nonboolean_stage",
+      "unmodeled_item",
+      "nonbijective_world_names",
+      "duplicate_admission_key",
+      "contradictory_ticket_to_name",
+      "contradictory_name_to_ticket",
+      "duplicate_request_key",
+      "contradictory_requested_item",
+      "orphan_ticket",
+      "same_ticket_different_day_is_orphan",
+      "invalid_negative_day",
+      "boolean_day",
+      "out_of_day_time",
+      "boolean_request_time",
+      "request_before_entry",
+      "request_event_replaced_by_read",
+      "empty_ticket",
+      "empty_name",
+      "hidden_reading_in_ledger_schema",
+      "empty_possible_world_set"
+    ]
+  }
+}
