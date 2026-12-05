@@ -1,0 +1,227 @@
+{
+  "experiment": "E033",
+  "names": {
+    "K": "岸辺",
+    "N": "汐"
+  },
+  "surviving_papers": [
+    [
+      "E",
+      4,
+      "alpha",
+      "09:15"
+    ],
+    [
+      "E",
+      4,
+      "beta",
+      "09:15"
+    ],
+    [
+      "L",
+      4,
+      "alpha",
+      "09:20",
+      "requested",
+      "I1"
+    ],
+    [
+      "L",
+      4,
+      "beta",
+      "09:20",
+      "requested",
+      "I2"
+    ]
+  ],
+  "scope": [
+    "Two E032 mappings on fixed Day 4. The second person requested I2.",
+    "The name binding was erased. No joined copy J survives. Both clerks may inspect the papers.",
+    "F clears only the veteran's recall of the I1 requester. No spontaneous recovery.",
+    "S allows one verbatim report from current recall. The apprentice keeps exactly the wording.",
+    "The veteran's endpoint observation contains current recall and papers only.",
+    "The apprentice's observation contains heard wording and papers only. Known schedules, policies and accuracy restrict the candidate pool as labeled.",
+    "Accuracy is stipulated in the principal runs. The sensitivity family also allows an initially swapped name.",
+    "Case counts count authored alternatives without probabilities. Actual reading is outside the model."
+  ],
+  "trace_columns": [
+    "event",
+    "veteran_currently_recalls_I1_requester",
+    "apprentice_retained_wording"
+  ],
+  "author_traces": [
+    {
+      "case": {
+        "requester": "K",
+        "accurate": true,
+        "order": "SF",
+        "speak_if_able": true
+      },
+      "states": [
+        [
+          "start",
+          "K",
+          null
+        ],
+        [
+          "S",
+          "K",
+          "K requested I1"
+        ],
+        [
+          "F",
+          null,
+          "K requested I1"
+        ]
+      ]
+    },
+    {
+      "case": {
+        "requester": "K",
+        "accurate": true,
+        "order": "FS",
+        "speak_if_able": true
+      },
+      "states": [
+        [
+          "start",
+          "K",
+          null
+        ],
+        [
+          "F",
+          null,
+          null
+        ],
+        [
+          "S",
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "case": {
+        "requester": "K",
+        "accurate": true,
+        "order": "SF",
+        "speak_if_able": false
+      },
+      "states": [
+        [
+          "start",
+          "K",
+          null
+        ],
+        [
+          "S",
+          "K",
+          null
+        ],
+        [
+          "F",
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "case": {
+        "requester": "N",
+        "accurate": false,
+        "order": "SF",
+        "speak_if_able": true
+      },
+      "states": [
+        [
+          "start",
+          "K",
+          null
+        ],
+        [
+          "S",
+          "K",
+          "K requested I1"
+        ],
+        [
+          "F",
+          null,
+          "K requested I1"
+        ]
+      ]
+    }
+  ],
+  "public_order_accurate_speak_if_able": {
+    "SF": {
+      "compatible": 1,
+      "K_requested_I1": "true",
+      "apprentice_heard_K_requested_I1": "true",
+      "veteran_recalled_a_name_at_S": "true"
+    },
+    "FS": {
+      "compatible": 2,
+      "K_requested_I1": "unknown",
+      "apprentice_heard_K_requested_I1": "false",
+      "veteran_recalled_a_name_at_S": "false"
+    }
+  },
+  "veteran_at_end_in_public_order": {
+    "SF": {
+      "compatible": 2,
+      "K_requested_I1": "unknown",
+      "apprentice_heard_K_requested_I1": "unknown",
+      "veteran_recalled_a_name_at_S": "true"
+    },
+    "FS": {
+      "compatible": 2,
+      "K_requested_I1": "unknown",
+      "apprentice_heard_K_requested_I1": "false",
+      "veteran_recalled_a_name_at_S": "false"
+    }
+  },
+  "apprentice_hears_silence_accurate_initial_recall": {
+    "order_unknown_policy_unknown": {
+      "compatible": 6,
+      "K_requested_I1": "unknown",
+      "apprentice_heard_K_requested_I1": "false",
+      "veteran_recalled_a_name_at_S": "unknown"
+    },
+    "order_unknown_speak_if_able_known": {
+      "compatible": 2,
+      "K_requested_I1": "unknown",
+      "apprentice_heard_K_requested_I1": "false",
+      "veteran_recalled_a_name_at_S": "false"
+    },
+    "SF_known_policy_unknown": {
+      "compatible": 2,
+      "K_requested_I1": "unknown",
+      "apprentice_heard_K_requested_I1": "false",
+      "veteran_recalled_a_name_at_S": "true"
+    }
+  },
+  "apprentice_hears_K_requested_I1": {
+    "accurate_initial_recall": {
+      "compatible": 1,
+      "K_requested_I1": "true",
+      "apprentice_heard_K_requested_I1": "true",
+      "veteran_recalled_a_name_at_S": "true"
+    },
+    "accurate_or_swapped_recall": {
+      "compatible": 2,
+      "K_requested_I1": "unknown",
+      "apprentice_heard_K_requested_I1": "true",
+      "veteran_recalled_a_name_at_S": "true"
+    }
+  },
+  "passed_checks": [
+    "all_16_distinct_cases",
+    "paper_and_veteran_endpoint_same_after_both_orders",
+    "apprentice_keeps_report_only_if_spoken_before_loss",
+    "public_orders_with_accurate_willing_veteran",
+    "final_veteran_cannot_identify_requester_in_either_public_order",
+    "same_silence_with_and_without_recall_at_handover",
+    "silence_depends_on_observer_knowledge",
+    "same_words_opposite_requester",
+    "heard_wording_certain_in_both_reliability_families"
+  ]
+}
